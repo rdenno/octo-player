@@ -49,7 +49,7 @@ jobs:
         run: echo "OCTO_BUILD=$(git rev-list --count HEAD)" >> "$GITHUB_ENV"
 
       - name: Voice relay tests
-        run: ./gradlew :app:testDebugUnitTest --tests 'app.winters.octo.voicerelay.*' --tests 'app.winters.octo.playback.CarVoiceTest' --no-daemon
+        run: ./gradlew :app:testDebugUnitTest --tests 'app.winters.octo.voicerelay.*' --tests 'app.winters.octo.playback.CarVoiceTest' --tests 'app.winters.octo.connection.PhoneTrustTest' --no-daemon
 
       - name: All app tests
         if: inputs.all_tests

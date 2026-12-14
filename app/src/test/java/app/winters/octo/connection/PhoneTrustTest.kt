@@ -34,6 +34,7 @@ class PhoneTrustTest {
         "diagnostics/GitHubIssues.kt" to ".phoneTls()",
         "update/AppUpdates.kt" to ".phoneTls()",
         "di/LiveRadioModule.kt" to ".phoneTls()",
+        "voicerelay/VoiceRelay.kt" to ".phoneTls()",
         // Plays kept files only.
         "animated/LoopPlayers.kt" to """address.scheme == "file"""",
     )

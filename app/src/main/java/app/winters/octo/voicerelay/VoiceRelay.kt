@@ -11,6 +11,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
+import app.winters.octo.connection.phoneTls
 import app.winters.octo.playback.OctoPlaybackService
 import app.winters.octo.playback.PLAY_FROM_SEARCH
 import app.winters.octo.playback.playFromSearchArgs
@@ -57,7 +58,8 @@ internal class RelayStore(context: Context) {
 }
 
 internal object RelayRegistrar {
-    private val http by lazy { OkHttpClient() }
+    // With the phone's trust, like the app's other clients of their own.
+    private val http by lazy { OkHttpClient.Builder().phoneTls().build() }
 
     // Keeps a new endpoint and tells the paired relay where, and with which
     // keys, to send. An endpoint without keys could only carry plain
