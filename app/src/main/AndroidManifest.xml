@@ -170,6 +170,30 @@
             </intent-filter>
         </service>
 
+        <!-- The optional voice relay: a pairing link from the relay's setup
+             page (octo-relay://pair?url=...&token=...), and the service that
+             hears its commands through UnifiedPush. Off until paired. -->
+        <activity
+            android:name=".voicerelay.RelayPairActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="octo-relay" />
+            </intent-filter>
+        </activity>
+        <service
+            android:name=".voicerelay.RelayPushService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="org.unifiedpush.android.connector.PUSH_EVENT" />
+            </intent-filter>
+        </service>
+
         <!-- Keeps a copy of a server's library going while Octo is closed. -->
         <service
             android:name=".server.CopyService"

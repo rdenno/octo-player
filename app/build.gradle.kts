@@ -169,6 +169,9 @@ dependencies {
     implementation(libs.play.services.cast.framework)
     implementation(libs.kotlinx.coroutines.guava)
     implementation(libs.okhttp)
+    // The optional voice relay (app.winters.octo.voicerelay): commands from an
+    // assistant reach the phone as encrypted Web Push through UnifiedPush.
+    implementation(libs.unifiedpush.connector)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.core)
     // Reads long server answers and backups as they stream in.
