@@ -1,0 +1,19 @@
+# Add this service to the Docker Compose file that runs Octo, then put it
+# behind the same HTTPS reverse proxy (Caddy, Traefik, nginx...) at its own
+# name, e.g. relay.example.com -> octo-voice-relay:8099.
+services:
+  octo-voice-relay:
+    build: ./voice-relay          # this folder
+    restart: unless-stopped
+    environment:
+      RELAY_PUBLIC_URL: https://relay.example.com
+      RELAY_PAIR_TOKEN: change-me-to-a-long-random-string   # openssl rand -hex 24
+      # If your assistant can't send an Authorization header, hide the MCP
+      # endpoint at an unguessable path instead:
+      RELAY_MCP_PATH: /mcp/change-me-too
+      # RELAY_MCP_TOKEN: optional-bearer-token
+    volumes:
+      - voice-relay-data:/data
+
+volumes:
+  voice-relay-data:
